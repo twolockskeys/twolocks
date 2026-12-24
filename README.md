@@ -2,6 +2,13 @@
 
 One key for every day. One for the day it breaks.
 
+| | |
+|---|---|
+| Site | [twolocks.xyz](https://twolocks.xyz) |
+| X | [@twolockskeys](https://x.com/twolockskeys) |
+| Contract address | posted here at launch |
+| Audit | [our own, five problems found and fixed](docs/REVIEW.md) |
+
 ![The Twolocks home page: the mark in glass with a steel core, and 256 backup keys around it.](docs/img/home.jpg)
 
 A smart wallet for Robinhood Chain with two keys. The **everyday key** (a normal Ethereum key) sends up to a daily
