@@ -1,7 +1,7 @@
 # LARP audit: every public claim and its evidence (stage 1 + stage 2, 2026-12-23 UTC)
 
 Labels used on the pages: **local fork** = anvil fork of Robinhood Chain on this machine; **demo/practice** = practice ETH
-and fresh keys in /app. No users, counts, partners, audits, deployments or token facts are claimed anywhere.
+and fresh keys in /app. No users, counts, partners, outside audits, live-chain deployments or token facts are claimed.
 
 ## External facts (each source opened by me)
 | Claim (page) | Source | Checked |
@@ -37,7 +37,7 @@ or reviewed Twolocks. No Anthropic/Claude name in product name, domain, title or
 | JS keys and signatures verify on chain | CrossSdk.t.sol (full 256-key set built by lib/keys.mjs via ffi) |
 | A relayer cannot burn a key with too little gas | `test_relayerWithTooLittleGasCannotBurnKey`, `test_gasEatingRecipientDoesNotStrandKey` |
 | Restore skips 16 keys | unit test "restore skips ahead"; CLI e2e "uses key 17" |
-| Building 256 keys takes a few seconds | proof.json `keySetMs` (4518 ms in Node); /app shows its own time (about 4 s in headless Chromium) |
+| Building 256 keys takes a few seconds | proof.json `keySetMs` (8172 ms in Node); /app and /proof show their own time (4.6 s in Chrome on 24 Dec) |
 | Gas numbers | data/gas.json from Gas.t.sol: local test EVM, execution gas only (labelled so on /proof) |
 | No owner, admin, upgrade or fee | contracts/src/TwoLocks.sol has no such state or function |
 | Our own audit found five problems, all fixed; no outside audit (/audit, docs/REVIEW.md) | contracts/test/Review.t.sol: 4 tests failed before the fix, pass after; `forge test` 44 passed; `npm test` 18 passed (24 Dec 2026) |
@@ -56,6 +56,16 @@ or reviewed Twolocks. No Anthropic/Claude name in product name, domain, title or
 | Thief race bars, refusal rows, drill numbers on the home page | rendered on the server from data/proof.json (local fork run, time shown) |
 | "Last drill: 3 days ago" plaque on home | labelled "(practice example)"; the same state is produced by the /app e2e run (3-day practice clock skip) |
 | CA, X, GitHub, npm links change without a rebuild; empty links show nothing | unit tests "admin links"; live check in LOG.md (0 plates -> 6 after saving -> 0 after reset) |
+
+## Check of the live site as a visitor, 24 Dec 2026
+| Checked on https://twolocks.xyz | Result |
+|---|---|
+| Whole practice flow, desktop and phone width | every step works, 7 cheats refused |
+| /proof replay in the tab | 11 of 11 rows as expected |
+| All 15 internal pages and files, 6 outside links | all answer 200 |
+| CLI package and Windows zip from empty folders | both pass |
+| Fork test with real NVDA, TSLA and SPY contracts | pass |
+| Script added by Cloudflare to our pages, blocked by our own policy, one console error per page | fixed: pages are sent with no-transform |
 
 ## Things deliberately NOT claimed
 quantum-proof, unhackable, unbreakable; any deployment or live address; a token role (shown as "Planned", no ticker, no

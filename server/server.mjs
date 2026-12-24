@@ -46,7 +46,8 @@ const safe = (o) => JSON.stringify(o, (_, v) => (typeof v === "bigint" ? v.toStr
 function send(req, res, status, body, type, cache = "no-store") {
   const buf = Buffer.isBuffer(body) ? body : Buffer.from(body);
   const h = { "content-type": type, "cache-control": cache, "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" };
-  if (type.startsWith("text/html")) h["content-security-policy"] = CSP;
+  // no-transform: Cloudflare must not add its own script to our pages
+  if (type.startsWith("text/html")) { h["content-security-policy"] = CSP; h["cache-control"] = `${cache}, no-transform`; }
   const br = buf.length > 1024 && /br/.test(req.headers["accept-encoding"] || "") && /text|json|javascript|svg/.test(type);
   if (br) { h["content-encoding"] = "br"; h.vary = "accept-encoding"; }
   res.writeHead(status, h);
@@ -131,7 +132,7 @@ export function downloads() {
   });
 }
 const files = new Map();
-const dataStamp = () => [...["proof.json", "gas.json"].map((n) => path.join(DATA, n)), DL].map((n) => fs.statSync(n, { throwIfNoEntry: false })?.mtimeMs ?? 0).join(":");
+const dataStamp = () => [...["proof.json", "gas.json", "public-run.json"].map((n) => path.join(DATA, n)), DL].map((n) => fs.statSync(n, { throwIfNoEntry: false })?.mtimeMs ?? 0).join(":");
 function ssr(k, l) {
   const proof = () => readJson(path.join(DATA, "proof.json"));
   if (k === "nrefused") return R.nrefused(proof());
@@ -149,6 +150,7 @@ function ssr(k, l) {
   if (k === "hash") return R.hashLists();
   if (k === "drill") return R.drill();
   if (k === "proof") return R.proof(readJson(path.join(DATA, "proof.json")));
+  if (k === "publicrun") return R.publicRun(readJson(path.join(DATA, "public-run.json")));
   if (k === "gas") return R.gas(readJson(path.join(DATA, "gas.json")));
   return "";
 }

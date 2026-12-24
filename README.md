@@ -42,6 +42,14 @@ lib/artifacts.json, which both the fork scripts and the in-browser practice chai
 `npm run admin-password` makes a fresh /admin password in ADMIN-PASSWORD.txt (gitignored). /admin saves the CA, X,
 GitHub and npm links into data/links.json; every page shows them without a rebuild, and an empty link shows nothing.
 
+## Run it on a public network
+```
+node scripts/public-run.mjs --net testnet --key ../testnet-key.json        # makes a gas account and shows its address
+node scripts/public-run.mjs --net testnet --key ../testnet-key.json --go   # needs 0.004 ETH, writes data/public-run.json
+```
+It deploys the factory and sends real transactions, refused calls included. /proof shows the run with explorer links
+once data/public-run.json exists. Keep the key file outside the repo.
+
 ## Practice mode
 `lib/practice-chain.mjs` is a small EIP-1193 node that runs in the browser tab: the compiled contracts from
 `contracts/out` run in `@ethereumjs/evm` (MPL-2.0, used unmodified), Cancun rules, chain id 4663, practice gas at price
