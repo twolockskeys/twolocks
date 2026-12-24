@@ -1,0 +1,21 @@
+<!--title: Audit: Twolocks-->
+<!--desc: What our own audit of the Twolocks wallet contract found, what we changed, and the test that proves each fix.-->
+<!--path: /audit-->
+<!--body: inner-->
+<header class="folio">
+  <div class="folio-txt">
+    <h1>We audited it and found five problems.</h1>
+    <p class="lede">All five are fixed. This was our own audit on 24 December 2026, not one by an outside firm. No wallet is live, so no money was ever at risk.</p>
+  </div>
+</header>
+<section class="wrap finds" aria-label="Findings">
+  <article class="find"><span class="sev sev-high">High</span><div><h2>A starved break glass could leave a token behind</h2><p>Someone who saw the signed call could submit it with too little gas. The everyday key was retired and a backup key used, but a token with an expensive transfer stayed in the wallet.</p></div><div class="fix"><h3>Fixed</h3><p>Without enough gas for every transfer the whole call now reverts, and the signature stays good.</p><code>test_starvedBreakGlassCannotLeaveTokenBehind</code></div></article>
+  <article class="find"><span class="sev sev-medium">Medium</span><div><h2>A starved payment could waste a backup key</h2><p>The same trick on a single backup payment used up one of the 256 keys and moved nothing.</p></div><div class="fix"><h3>Fixed</h3><p>Same check.</p><code>test_starvedSendOfHeavyTokenCannotBurnKey</code></div></article>
+  <article class="find"><span class="sev sev-medium">Medium</span><div><h2>An old backup set could be installed again</h2><p>That put the counter back to 0, so signatures already used with that set worked again. It needed a valid backup signature to do.</p></div><div class="fix"><h3>Fixed</h3><p>The wallet remembers every set and refuses one it has seen.</p><code>test_oldKeySetCannotComeBack</code></div></article>
+  <article class="find"><span class="sev sev-low">Low</span><div><h2>ETH could be sent to the zero address</h2><p>A backup payment or break glass with an empty address destroyed the ETH.</p></div><div class="fix"><h3>Fixed</h3><p>The wallet refuses that address.</p><code>test_nothingIsSentToTheZeroAddress</code></div></article>
+  <article class="find"><span class="sev sev-low">Low</span><div><h2>The server never forgot old visitors</h2><p>Rate-limit entries piled up in memory.</p></div><div class="fix"><h3>Fixed</h3><p>Old entries are cleared.</p></div></article>
+</section>
+<section class="wrap audit-end">
+  <div><h2>What we looked at</h2><p>The wallet contract, the signature verifier, this server and the packages it runs on. For each contract problem we wrote a failing test first, then the fix.</p><p>All 44 contract tests pass, and so do the 18 tests of the engine and the practice chain.</p><p><a class="tlink" href="/download">Get the source and run them</a></p></div>
+  <div><h2>What we left as it is</h2><ul><li>The limit is per UTC day, so a thief with the everyday key can spend one limit just before 00:00 UTC and one just after.</li><li>If both keys are lost, the money stays locked for good.</li><li>A transfer that needs more than 300,000 gas fails inside a backup action.</li><li>The everyday key is an ordinary Ethereum key. Only the backup rests on hash functions.</li></ul></div>
+</section>

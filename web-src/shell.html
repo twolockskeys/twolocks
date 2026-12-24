@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0909">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+{{head}}<link rel="stylesheet" href="/site.css">
+<script src="/js/boot.js"></script>
+</head>
+<body class="{{body}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Twolocks, home">{{mark}}<span>Twolocks</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/audit" data-p="/audit">Audit</a>
+    <a href="/proof" data-p="/proof">Proof</a>
+    <a href="/docs" data-p="/docs">Docs</a>
+    <a href="/download" data-p="/download">Download</a>
+    <a href="/status" data-p="/status">Status</a>
+    <!--SOCIAL-->
+  </nav>
+  <a class="btn btn-s" href="/app" data-p="/app">Practice</a>
+  <button type="button" class="sheet-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="bar"><!--LINKS--></div>
+<main id="main">
+{{main}}
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><a class="brand" href="/" aria-label="Twolocks, home">{{mark}}<span>Twolocks</span></a><p>A wallet with a key for every day and a key for the day that one breaks. Research software, no outside audit.</p></div>
+    <div><h2>Try it</h2><a href="/app">Practice</a><a href="/download">Download</a><a href="/status">Status</a></div>
+    <div><h2>Check it</h2><a href="/audit">Our audit</a><a href="/proof">Recorded run</a><a href="/proof#threats">What you can lose</a><a href="/docs">Docs</a></div>
+    <div><h2>Source</h2><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade">Research note 000011</a><a href="/docs#limits">Known limits</a><!--SOCIAL--></div>
+  </div>
+  <div class="foot-small">
+    <p>Practice mode runs the wallet contract inside your browser tab, or on a local fork on your own computer, never on the live chain, and makes fresh keys. Nothing here will ever ask for a seed phrase or a private key you already have.</p>
+    <p>Inspired by a public research note. The notes are unreviewed ideas, shared as is. Nobody named there made, backed or reviewed Twolocks. Robinhood Chain is used as a public network; nobody there runs or endorses this. Token logos belong to their owners. MIT licence. Times are UTC.</p>
+  </div>
+</footer>
+{{script}}
+</body>
+</html>

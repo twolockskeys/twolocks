@@ -1,0 +1,54 @@
+{
+  "name": "twolocks",
+  "version": "0.1.0",
+  "description": "A wallet with a key for every day and a hash-based backup key for the day that one breaks. Contracts, engine, CLI, local server, site. Not audited.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "twolocks": "cli/twolocks.mjs"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:forge": "cd contracts && forge test",
+    "test:fork": "cd contracts && forge test --match-path test/Fork.t.sol -vv",
+    "fork": "node scripts/fork.mjs",
+    "refusals": "node scripts/refusals.mjs",
+    "admin-password": "node scripts/admin-password.mjs",
+    "test:e2e": "node test/app.e2e.mjs",
+    "test:proof": "node test/proof.e2e.mjs",
+    "test:cli": "node test/cli.fork.mjs",
+    "shots": "node scripts/look.mjs",
+    "lighthouse": "bash scripts/lighthouse.sh",
+    "vectors": "node scripts/vectors.mjs",
+    "abi": "node scripts/abi.mjs",
+    "prestart": "node scripts/build.mjs",
+    "dist": "node scripts/build.mjs && node scripts/pack.mjs && node scripts/win.mjs && node scripts/export-repo.mjs --zip",
+    "test:pack": "node scripts/pack-test.mjs",
+    "test:win": "node scripts/win-test.mjs",
+    "export": "node scripts/export-repo.mjs"
+  },
+  "dependencies": {
+    "@ethereumjs/common": "^10.2.0",
+    "@ethereumjs/evm": "^10.2.0",
+    "@ethereumjs/statemanager": "^10.2.0",
+    "@ethereumjs/util": "^10.2.0",
+    "@noble/hashes": "^1.8.0",
+    "viem": "^2.58.14"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "esbuild": "^0.24.2",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "1.65",
+    "three": "^0.188.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}

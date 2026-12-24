@@ -1,0 +1,33 @@
+# secrets
+ADMIN-PASSWORD.txt
+.env
+.env.*
+*.key
+*backup*.json
+twolocks-ledger.json
+*.signed.json
+# runtime data (fork runs, admin hash, links, lighthouse, logs)
+data/*
+!data/.gitkeep
+shots/
+# build output and deps
+node_modules/
+contracts/out/
+contracts/cache/
+web/js/
+web/dl/
+build/
+repo/twolocks/
+.work/
+# owner workflow files, not part of the public repo
+BRIEF*.md
+SHARED.md
+STAGE*.md
+ASSET-PROMPTS.md
+LOG*.md
+REPORT*.md
+run-*.log
+assets-src/
+assets-old-theme/
+
+shots/

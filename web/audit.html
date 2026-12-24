@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audit: Twolocks</title>
+<meta name="description" content="What our own audit of the Twolocks wallet contract found, what we changed, and the test that proves each fix.">
+<meta property="og:title" content="Audit: Twolocks">
+<meta property="og:description" content="What our own audit of the Twolocks wallet contract found, what we changed, and the test that proves each fix.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0909">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/js/boot.js"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/audit" data-p="/audit" aria-current="page">Audit</a>
+    <a href="/proof" data-p="/proof">Proof</a>
+    <a href="/docs" data-p="/docs">Docs</a>
+    <a href="/download" data-p="/download">Download</a>
+    <a href="/status" data-p="/status">Status</a>
+    <!--SOCIAL-->
+  </nav>
+  <a class="btn btn-s" href="/app" data-p="/app">Practice</a>
+  <button type="button" class="sheet-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="bar"><!--LINKS--></div>
+<main id="main">
+<header class="folio">
+  <div class="folio-txt">
+    <h1>We audited it and found five problems.</h1>
+    <p class="lede">All five are fixed. This was our own audit on 24 December 2026, not one by an outside firm. No wallet is live, so no money was ever at risk.</p>
+  </div>
+</header>
+<section class="wrap finds" aria-label="Findings">
+  <article class="find"><span class="sev sev-high">High</span><div><h2>A starved break glass could leave a token behind</h2><p>Someone who saw the signed call could submit it with too little gas. The everyday key was retired and a backup key used, but a token with an expensive transfer stayed in the wallet.</p></div><div class="fix"><h3>Fixed</h3><p>Without enough gas for every transfer the whole call now reverts, and the signature stays good.</p><code>test_starvedBreakGlassCannotLeaveTokenBehind</code></div></article>
+  <article class="find"><span class="sev sev-medium">Medium</span><div><h2>A starved payment could waste a backup key</h2><p>The same trick on a single backup payment used up one of the 256 keys and moved nothing.</p></div><div class="fix"><h3>Fixed</h3><p>Same check.</p><code>test_starvedSendOfHeavyTokenCannotBurnKey</code></div></article>
+  <article class="find"><span class="sev sev-medium">Medium</span><div><h2>An old backup set could be installed again</h2><p>That put the counter back to 0, so signatures already used with that set worked again. It needed a valid backup signature to do.</p></div><div class="fix"><h3>Fixed</h3><p>The wallet remembers every set and refuses one it has seen.</p><code>test_oldKeySetCannotComeBack</code></div></article>
+  <article class="find"><span class="sev sev-low">Low</span><div><h2>ETH could be sent to the zero address</h2><p>A backup payment or break glass with an empty address destroyed the ETH.</p></div><div class="fix"><h3>Fixed</h3><p>The wallet refuses that address.</p><code>test_nothingIsSentToTheZeroAddress</code></div></article>
+  <article class="find"><span class="sev sev-low">Low</span><div><h2>The server never forgot old visitors</h2><p>Rate-limit entries piled up in memory.</p></div><div class="fix"><h3>Fixed</h3><p>Old entries are cleared.</p></div></article>
+</section>
+<section class="wrap audit-end">
+  <div><h2>What we looked at</h2><p>The wallet contract, the signature verifier, this server and the packages it runs on. For each contract problem we wrote a failing test first, then the fix.</p><p>All 44 contract tests pass, and so do the 18 tests of the engine and the practice chain.</p><p><a class="tlink" href="/download">Get the source and run them</a></p></div>
+  <div><h2>What we left as it is</h2><ul><li>The limit is per UTC day, so a thief with the everyday key can spend one limit just before 00:00 UTC and one just after.</li><li>If both keys are lost, the money stays locked for good.</li><li>A transfer that needs more than 300,000 gas fails inside a backup action.</li><li>The everyday key is an ordinary Ethereum key. Only the backup rests on hash functions.</li></ul></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a><p>A wallet with a key for every day and a key for the day that one breaks. Research software, no outside audit.</p></div>
+    <div><h2>Try it</h2><a href="/app">Practice</a><a href="/download">Download</a><a href="/status">Status</a></div>
+    <div><h2>Check it</h2><a href="/audit">Our audit</a><a href="/proof">Recorded run</a><a href="/proof#threats">What you can lose</a><a href="/docs">Docs</a></div>
+    <div><h2>Source</h2><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade">Research note 000011</a><a href="/docs#limits">Known limits</a><!--SOCIAL--></div>
+  </div>
+  <div class="foot-small">
+    <p>Practice mode runs the wallet contract inside your browser tab, or on a local fork on your own computer, never on the live chain, and makes fresh keys. Nothing here will ever ask for a seed phrase or a private key you already have.</p>
+    <p>Inspired by a public research note. The notes are unreviewed ideas, shared as is. Nobody named there made, backed or reviewed Twolocks. Robinhood Chain is used as a public network; nobody there runs or endorses this. Token logos belong to their owners. MIT licence. Times are UTC.</p>
+  </div>
+</footer>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

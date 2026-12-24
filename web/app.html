@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice: Twolocks</title>
+<meta name="description" content="Practice Twolocks in your browser: fresh keys, practice money, the real wallet contract running in this tab. Nothing is sent.">
+<meta property="og:title" content="Practice: Twolocks">
+<meta property="og:description" content="Practice Twolocks in your browser: fresh keys, practice money, the real wallet contract running in this tab. Nothing is sent.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0909">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/js/boot.js"></script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/audit" data-p="/audit">Audit</a>
+    <a href="/proof" data-p="/proof">Proof</a>
+    <a href="/docs" data-p="/docs">Docs</a>
+    <a href="/download" data-p="/download">Download</a>
+    <a href="/status" data-p="/status">Status</a>
+    <!--SOCIAL-->
+  </nav>
+  <a class="btn btn-s" href="/app" data-p="/app" aria-current="page">Practice</a>
+  <button type="button" class="sheet-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="bar"><!--LINKS--></div>
+<main id="main">
+<div class="app-head">
+  <h1>Practice</h1>
+  <p class="flag" id="where">Practice chain in this browser tab. Nothing is sent.</p>
+</div>
+<p class="sentence" id="sentence" aria-live="polite">Loading the practice chain…</p>
+<p class="next" id="next"><span class="next-k">Next step</span> <span id="next-t">Wait a moment.</span></p>
+
+<div class="app-body">
+  <ol class="steps-nav" aria-label="Steps">
+    <li><button type="button" data-go="0" aria-current="step">1 Keys</button></li>
+    <li><button type="button" data-go="1">2 Wallet</button></li>
+    <li><button type="button" data-go="2" data-need="wallet">3 Small payment</button></li>
+    <li><button type="button" data-go="3" data-need="wallet">4 Big payment</button></li>
+    <li><button type="button" data-go="4" data-need="wallet">5 Drill</button></li>
+    <li><button type="button" data-go="5" data-need="wallet">6 New everyday key</button></li>
+    <li><button type="button" data-go="6" data-need="wallet">7 Break glass</button></li>
+  </ol>
+
+  <div class="screens">
+    <section class="screen" data-screen="0" aria-labelledby="s0">
+      <h2 id="s0">Make two fresh keys.</h2>
+      <p class="what">Your browser makes an everyday key and a backup seed, then builds the 256 one-time backup keys from the seed. It takes a few seconds. These keys are for practice only and never leave this tab.</p>
+      <div class="main-act"><button type="button" class="btn" id="make" disabled>Make practice keys</button></div>
+      <p class="statebox" id="make-state" role="status"></p>
+      <p id="dl-row" hidden><a id="download" class="tlink" download="twolocks-practice-backup.json">Save the practice backup file</a> <span class="note">You can drill with it in step 5.</span></p>
+      <div class="nav2"><span></span><button type="button" class="btn btn-line" data-next>Next: the wallet</button></div>
+    </section>
+
+    <section class="screen" data-screen="1" hidden aria-labelledby="s1">
+      <h2 id="s1">Put both keys on one wallet.</h2>
+      <p class="what">This makes your practice wallet and puts 5 practice ETH in it. Practice ETH is worth nothing. The everyday key may send up to 0.5 ETH a day; anything more needs the backup.</p>
+      <div class="main-act"><button type="button" class="btn" id="create" disabled>Create the wallet</button></div>
+      <div class="nav2"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-line" data-next data-need="wallet">Next: a small payment</button></div>
+    </section>
+
+    <section class="screen" data-screen="2" hidden aria-labelledby="s2">
+      <h2 id="s2">Pay something small with the everyday key.</h2>
+      <p class="what">Small payments need only the everyday key, up to what is left of today's limit.</p>
+      <div class="main-act">
+        <div class="inp"><label for="spend-amt">Amount in practice ETH</label><input class="amt-in" id="spend-amt" value="0.2" inputmode="decimal" autocomplete="off"></div>
+        <button type="button" class="btn" data-need="wallet" id="spend">Send with the everyday key</button>
+      </div>
+      <div class="more"><p class="lab">Try to cheat. The wallet should say no.</p>
+        <button type="button" class="btn btn-line" data-need="wallet" id="r-limit">Everyday key sends more than today's limit</button>
+        <button type="button" class="btn btn-line" data-need="wallet" id="r-backup">Everyday key tries to replace the backup</button>
+      </div>
+      <div class="nav2"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-line" data-next>Next: a big payment</button></div>
+    </section>
+
+    <section class="screen" data-screen="3" hidden aria-labelledby="s3">
+      <h2 id="s3">Pay something big with the backup key.</h2>
+      <p class="what">Above the limit, the wallet wants the backup. Your browser signs with one of the 256 one-time keys, and a separate practice gas wallet sends it. That one-time key is then used up for good.</p>
+      <div class="main-act">
+        <div class="inp"><label for="big-amt">Amount in practice ETH</label><input class="amt-in" id="big-amt" value="2" inputmode="decimal" autocomplete="off"></div>
+        <button type="button" class="btn" data-need="wallet" id="big">Sign with the backup and send</button>
+      </div>
+      <div class="more"><p class="lab">Another backup action</p>
+        <div class="inp"><label for="lim-amt">New daily limit in practice ETH</label><input class="amt-in" id="lim-amt" value="1" inputmode="decimal" autocomplete="off"></div>
+        <button type="button" class="btn btn-line" data-need="wallet" id="limit">Change the daily limit</button>
+      </div>
+      <div class="more"><p class="lab">Try to cheat. The wallet should say no.</p>
+        <button type="button" class="btn btn-line" data-need="wallet" id="r-replay">Send the last backup signature again</button>
+        <button type="button" class="btn btn-line" data-need="wallet" id="r-reuse">Sign a second message with a used key</button>
+      </div>
+      <div class="nav2"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-line" data-next>Next: the drill</button></div>
+    </section>
+
+    <section class="screen" data-screen="4" hidden aria-labelledby="s4">
+      <h2 id="s4">Drill: test the backup, move nothing.</h2>
+      <p class="what">Your browser rebuilds all 256 keys from the backup and compares them with what the wallet trusts. The local drill uses no key and moves nothing.</p>
+      <div class="main-act"><button type="button" class="btn" data-need="wallet" id="drill">Run the local drill</button></div>
+      <div class="drill-res" id="drill-out" aria-live="polite"></div>
+      <div class="more"><p class="lab">More</p>
+        <button type="button" class="btn btn-line" data-need="wallet" id="drill-chain">Record a drill on the wallet (uses 1 key)</button>
+        <button type="button" class="btn btn-line" data-need="wallet" id="wait">Move the practice clock 3 days ahead</button>
+        <div class="inp"><label for="drill-file">Or drill with a saved practice backup file</label><input type="file" id="drill-file" accept=".json,application/json"></div>
+      </div>
+      <div class="nav2"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-line" data-next>Next: a new everyday key</button></div>
+    </section>
+
+    <section class="screen" data-screen="5" hidden aria-labelledby="s5">
+      <h2 id="s5">Lost your phone? Give the wallet a new everyday key.</h2>
+      <p class="what">The backup signs once to swap the everyday key for a fresh one made in this browser. From that moment the old key is refused, and the money stays where it is.</p>
+      <div class="main-act"><button type="button" class="btn" data-need="wallet" id="swap">Swap in a new everyday key</button></div>
+      <div class="more"><p class="lab">Check it</p>
+        <button type="button" class="btn btn-line" data-need="wallet" id="r-old">Old everyday key tries to pay</button>
+      </div>
+      <div class="nav2"><button type="button" class="btn btn-line" data-back>Back</button><button type="button" class="btn btn-line" data-next>Next: break glass</button></div>
+    </section>
+
+    <section class="screen" data-screen="6" hidden aria-labelledby="s6">
+      <h2 id="s6">Break glass, with a thief racing you.</h2>
+      <p class="what">Pretend the everyday key was stolen. The thief spends what is left of today's limit first. Then one backup signature retires the everyday key and moves everything else to a fresh rescue address.</p>
+      <div class="main-act"><button type="button" class="btn" data-need="wallet" id="glass">Break glass</button></div>
+      <p class="note">To start over, go back to step 1: it makes a fresh practice chain and fresh keys.</p>
+      <div class="nav2"><button type="button" class="btn btn-line" data-back>Back</button><a class="btn btn-line" href="/proof">See the scripted run</a></div>
+    </section>
+  </div>
+
+  <aside class="side" aria-label="Your practice wallet">
+    <div><h3>Your practice wallet</h3><div id="status"><p class="note">Appears after step 2.</p></div></div>
+    <div><h3>What happened</h3><ol id="log" class="log" aria-live="polite"><li class="empty">Nothing yet.</li></ol></div>
+    <details class="tech" id="tech">
+      <summary>Details for the technical</summary>
+      <div class="tech-in">
+        <p id="tech-where">Where: a practice chain in this tab, chain id 4663, the same compiled bytecode as <code>contracts/</code>, run by <code>@ethereumjs/evm</code> (MPL-2.0). Practice gas costs nothing; the gas numbers are real.</p>
+        <p id="fork-row" hidden><button type="button" class="btn btn-line" id="use-fork">Use the local fork instead</button> <span class="note" id="fork-info"></span></p>
+        <ol class="log mono-log" id="tlog"></ol>
+      </div>
+    </details>
+    <p class="note">This page never asks for a seed phrase or a private key you already have, and it never will. Do not use practice keys for real money.</p>
+  </aside>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a><p>A wallet with a key for every day and a key for the day that one breaks. Research software, no outside audit.</p></div>
+    <div><h2>Try it</h2><a href="/app">Practice</a><a href="/download">Download</a><a href="/status">Status</a></div>
+    <div><h2>Check it</h2><a href="/audit">Our audit</a><a href="/proof">Recorded run</a><a href="/proof#threats">What you can lose</a><a href="/docs">Docs</a></div>
+    <div><h2>Source</h2><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade">Research note 000011</a><a href="/docs#limits">Known limits</a><!--SOCIAL--></div>
+  </div>
+  <div class="foot-small">
+    <p>Practice mode runs the wallet contract inside your browser tab, or on a local fork on your own computer, never on the live chain, and makes fresh keys. Nothing here will ever ask for a seed phrase or a private key you already have.</p>
+    <p>Inspired by a public research note. The notes are unreviewed ideas, shared as is. Nobody named there made, backed or reviewed Twolocks. Robinhood Chain is used as a public network; nobody there runs or endorses this. Token logos belong to their owners. MIT licence. Times are UTC.</p>
+  </div>
+</footer>
+<script type="module" src="/js/app.js"></script>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

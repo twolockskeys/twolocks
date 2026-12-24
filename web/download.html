@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download: Twolocks</title>
+<meta name="description" content="The Twolocks CLI package, a portable Windows practice app and the source code. Size and SHA-256 for every file.">
+<meta property="og:title" content="Download: Twolocks">
+<meta property="og:description" content="The Twolocks CLI package, a portable Windows practice app and the source code. Size and SHA-256 for every file.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0909">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/js/boot.js"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/audit" data-p="/audit">Audit</a>
+    <a href="/proof" data-p="/proof">Proof</a>
+    <a href="/docs" data-p="/docs">Docs</a>
+    <a href="/download" data-p="/download" aria-current="page">Download</a>
+    <a href="/status" data-p="/status">Status</a>
+    <!--SOCIAL-->
+  </nav>
+  <a class="btn btn-s" href="/app" data-p="/app">Practice</a>
+  <button type="button" class="sheet-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="bar"><!--LINKS--></div>
+<main id="main">
+<header class="folio">
+  <div class="folio-txt">
+    <h1>Take it home.</h1>
+    <p class="lede">Three files. Each shows its size and SHA-256, computed by this server from the exact file it serves. Compare before you run anything.</p>
+  </div>
+</header>
+
+<section class="body-sec" aria-label="Files">
+  <div class="full"><!--SSR:downloads--></div>
+  <div class="warn">
+    <p><b>The Windows file is not code-signed.</b> Windows SmartScreen will likely say "Windows protected your PC" when you open <code>Start Twolocks.cmd</code>. To run it anyway, click "More info", then "Run anyway". Only do that if the SHA-256 above matches the file you downloaded. Your browser may also warn because the zip holds programs (node.exe, anvil.exe).</p>
+    <p>macOS and Linux: no tested app yet. Use the CLI package with Node.js 20 or newer, or run the source with <code>npm install</code> and <code>npm start</code>. Or practise without installing anything: <a href="/app">the practice page</a> runs in your browser.</p>
+  </div>
+</section>
+
+<section class="body-sec" aria-labelledby="h-check">
+  <div class="read">
+    <h2 id="h-check">Check a file.</h2>
+    <p>Windows PowerShell:</p>
+    <pre>Get-FileHash .\twolocks-practice-windows.zip -Algorithm SHA256</pre>
+    <p>macOS or Linux:</p>
+    <pre>shasum -a 256 twolocks-0.1.0.tgz</pre>
+    <h3>Install the CLI from the file</h3>
+    <pre><!--SSR:npmcmd-->
+twolocks verify</pre>
+    <p>The package has no install scripts and no secrets. It is not on the npm registry yet, so <code>npm install twolocks</code> does not work today.</p>
+    <h3>What the Windows app does</h3>
+    <p>It starts three things on your own computer: anvil (a local copy of Robinhood Chain, forked from a public RPC, or a blank local chain if there is no internet), the Twolocks server on <code>127.0.0.1</code>, and your browser on the practice page. Close the window to stop them. It never sends anything to the live chain and never asks for an existing key.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a><p>A wallet with a key for every day and a key for the day that one breaks. Research software, no outside audit.</p></div>
+    <div><h2>Try it</h2><a href="/app">Practice</a><a href="/download">Download</a><a href="/status">Status</a></div>
+    <div><h2>Check it</h2><a href="/audit">Our audit</a><a href="/proof">Recorded run</a><a href="/proof#threats">What you can lose</a><a href="/docs">Docs</a></div>
+    <div><h2>Source</h2><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade">Research note 000011</a><a href="/docs#limits">Known limits</a><!--SOCIAL--></div>
+  </div>
+  <div class="foot-small">
+    <p>Practice mode runs the wallet contract inside your browser tab, or on a local fork on your own computer, never on the live chain, and makes fresh keys. Nothing here will ever ask for a seed phrase or a private key you already have.</p>
+    <p>Inspired by a public research note. The notes are unreviewed ideas, shared as is. Nobody named there made, backed or reviewed Twolocks. Robinhood Chain is used as a public network; nobody there runs or endorses this. Token logos belong to their owners. MIT licence. Times are UTC.</p>
+  </div>
+</footer>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

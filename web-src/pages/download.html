@@ -1,0 +1,34 @@
+<!--title: Download: Twolocks-->
+<!--desc: The Twolocks CLI package, a portable Windows practice app and the source code. Size and SHA-256 for every file.-->
+<!--path: /download-->
+<!--body: inner-->
+<header class="folio">
+  <div class="folio-txt">
+    <h1>Take it home.</h1>
+    <p class="lede">Three files. Each shows its size and SHA-256, computed by this server from the exact file it serves. Compare before you run anything.</p>
+  </div>
+</header>
+
+<section class="body-sec" aria-label="Files">
+  <div class="full"><!--SSR:downloads--></div>
+  <div class="warn">
+    <p><b>The Windows file is not code-signed.</b> Windows SmartScreen will likely say "Windows protected your PC" when you open <code>Start Twolocks.cmd</code>. To run it anyway, click "More info", then "Run anyway". Only do that if the SHA-256 above matches the file you downloaded. Your browser may also warn because the zip holds programs (node.exe, anvil.exe).</p>
+    <p>macOS and Linux: no tested app yet. Use the CLI package with Node.js 20 or newer, or run the source with <code>npm install</code> and <code>npm start</code>. Or practise without installing anything: <a href="/app">the practice page</a> runs in your browser.</p>
+  </div>
+</section>
+
+<section class="body-sec" aria-labelledby="h-check">
+  <div class="read">
+    <h2 id="h-check">Check a file.</h2>
+    <p>Windows PowerShell:</p>
+    <pre>Get-FileHash .\twolocks-practice-windows.zip -Algorithm SHA256</pre>
+    <p>macOS or Linux:</p>
+    <pre>shasum -a 256 twolocks-0.1.0.tgz</pre>
+    <h3>Install the CLI from the file</h3>
+    <pre><!--SSR:npmcmd-->
+twolocks verify</pre>
+    <p>The package has no install scripts and no secrets. It is not on the npm registry yet, so <code>npm install twolocks</code> does not work today.</p>
+    <h3>What the Windows app does</h3>
+    <p>It starts three things on your own computer: anvil (a local copy of Robinhood Chain, forked from a public RPC, or a blank local chain if there is no internet), the Twolocks server on <code>127.0.0.1</code>, and your browser on the practice page. Close the window to stop them. It never sends anything to the live chain and never asks for an existing key.</p>
+  </div>
+</section>

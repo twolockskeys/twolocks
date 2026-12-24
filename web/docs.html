@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs: Twolocks</title>
+<meta name="description" content="How the Twolocks wallet, its hash-based backup key and the drill work, in detail. Not audited.">
+<meta property="og:title" content="Docs: Twolocks">
+<meta property="og:description" content="How the Twolocks wallet, its hash-based backup key and the drill work, in detail. Not audited.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0909">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/js/boot.js"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="/audit" data-p="/audit">Audit</a>
+    <a href="/proof" data-p="/proof">Proof</a>
+    <a href="/docs" data-p="/docs" aria-current="page">Docs</a>
+    <a href="/download" data-p="/download">Download</a>
+    <a href="/status" data-p="/status">Status</a>
+    <!--SOCIAL-->
+  </nav>
+  <a class="btn btn-s" href="/app" data-p="/app">Practice</a>
+  <button type="button" class="sheet-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="bar"><!--LINKS--></div>
+<main id="main">
+<header class="folio">
+  <div class="folio-txt">
+    <h1>How it works, in detail.</h1>
+    <p class="lede">The contracts and the engine have unit, fuzz, invariant and fork tests. We <a href="/audit">audited them ourselves</a>. Nobody outside has, so treat this as research software.</p>
+  </div>
+</header>
+<div class="docs">
+<nav class="toc" aria-label="On this page"><ol>
+<li><a href="#wallet">The wallet contract</a></li><li><a href="#backup">The backup key</a></li><li><a href="#once">Never sign twice</a></li>
+<li><a href="#drill">The drill</a></li><li><a href="#glass">Break glass</a></li><li><a href="#practice">Practice mode</a></li><li><a href="#cli">The CLI</a></li><li><a href="#limits">Known limits</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+    <div class="prose">
+<section class="doc-sec" id="wallet">
+  <h2>The wallet contract</h2>
+  <p><code>contracts/src/TwoLocks.sol</code>, one wallet per owner, made by <code>TwoLocksFactory</code> at a predictable address. No owner, no admin, no upgrade, no fee. Holds ETH and any ERC-20, including tokens that return nothing from <code>transfer</code>.</p>
+  <ul>
+    <li><code>spend(token, to, amount)</code>: everyday key only. <code>spent[token][day] + amount ≤ limit[token]</code>, where <code>day = block.timestamp / 86400</code> (UTC days). A token with no limit set has limit 0.</li>
+    <li><code>lowerLimit(token, newLimit)</code>: everyday key only, strictly lower.</li>
+    <li><code>backup(action, params, index, sig[67], path[8])</code>: anyone may send it; only a valid one-time signature counts. Actions: Drill, Send, SetLimit, ReplaceEveryday, BreakGlass, ReplaceBackup.</li>
+  </ul>
+  <p>The signed digest is <code>keccak256(abi.encode(keccak256("TWOLOCKS/v1"), chainId, wallet, index, root, action, keccak256(params)))</code>. It binds the chain, the wallet, the key index, the key set and the exact action.</p>
+</section>
+
+<section class="doc-sec" id="backup">
+  <h2>The backup key</h2>
+  <p>WOTS+ one-time signatures over keccak256: n = 32 bytes, w = 16, 64 message digits and 3 checksum digits, so 67 hash chains of length 15. The chain mask binds the key index, so no two keys share a mask. The verifier is <code>contracts/src/WotsVerifier.sol</code>, copied from an earlier open project and reviewed line by line (notes in its header).</p>
+  <p>256 one-time public keys are hashed into a Merkle tree of height 8. The wallet stores the root and a floor, <code>nextIndex</code>.</p>
+  <p>Derivation, one fixed and labelled way, from a 32-byte seed made by your own device:</p>
+  <pre>pubSeed = keccak256("TWOLOCKS-PUB/v1" ‖ seed ‖ uint64 chainId ‖ uint32 account)
+keySeed = keccak256("TWOLOCKS-KEY/v1" ‖ seed ‖ uint64 chainId ‖ uint32 account ‖ uint32 index)
+sk[i]   = keccak256(keySeed ‖ uint8 i)          i = 0..66</pre>
+  <p>Chain id and account go into every key, so one seed never gives the same one-time key to two wallets or two chains. Test vectors: <a href="/api/vectors">/api/vectors</a> (<code>vectors/test-vectors.json</code>), checked against an independent Solidity version in <code>contracts/test/Vectors.t.sol</code>.</p>
+</section>
+
+<section class="doc-sec" id="once">
+  <h2>One-time keys never sign twice</h2>
+  <p>Two signatures from one WOTS key let an attacker forge some new messages. Twolocks stops that in two places.</p>
+  <p><b>On chain.</b> A backup call must use <code>index ≥ nextIndex</code>; in the same call the floor moves to <code>index + 1</code>. A used key, and every key below it, can never verify again. Once a signature checks out the key is always used up, even if the action fails (for example a send larger than the balance), so you never need a second message on the same key. The one exception is a call sent with too little gas: then the whole call reverts and the same signed call can be sent again. Each transfer inside a backup action is capped at 300,000 gas, so a hostile token cannot fake that case.</p>
+  <p><b>On your device.</b> The ledger saves "key N signed digest D" before the signature exists. It refuses a different message on a key already in the ledger (it will re-make the identical signature for a resend). If the chain's floor is above the device's, another device or an old copy signed, and it refuses until you restore. Restore from the backup file jumps 16 keys past the chain's floor, so a signature an old device made but never sent can never meet a second one.</p>
+  <p>This is why the backup is a key <i>set</i> with a floor and not a simple chain of keys where each call names the next one: a chain cannot skip a key that might have been signed somewhere you can no longer see.</p>
+</section>
+
+<section class="doc-sec" id="drill">
+  <h2>The drill, check by check</h2>
+  <div id="drill-table"><!--SSR:drill--></div>
+  <p>The research note this follows was written for Bitcoin. It tested planted faults against each check: rebuilding the keys found a key set swapped in by the host, a published test vector found faulty hashing and a different derivation, and a real backup spend found faulty hashing. It also says no check shows that the seed is secret, and recommends a throwaway seed for test spends. Twolocks' throwaway signature follows that advice; the on-chain drill uses a real key because the point is to show the wallet accepts it.</p>
+</section>
+
+<section class="doc-sec" id="glass">
+  <h2>Break glass and the front-run</h2>
+  <p>BreakGlass sets the everyday key to zero, then sends each listed token's whole balance and all ETH to the rescue address. One failing token does not stop the others. A call sent with too little gas is turned down whole, and the signature stays good.</p>
+  <p>A thief holding the everyday key can see the rescue waiting and send their own transfers first. Each transfer still passes the daily limit check, so they get at most what was left of today's limit per token. Test: <code>test_thiefFrontRunsBreakGlass_takesAtMostTheDailyLimit</code>, and the same on a fork with real stock-token contracts in <code>contracts/test/Fork.t.sol</code>. The limit is per UTC day: a rescue that waits across 00:00 UTC lets the thief take the next day's limit as well.</p>
+</section>
+
+<section class="doc-sec" id="practice">
+  <h2>Practice mode</h2>
+  <p>The practice page runs the wallet contract on a small chain inside your browser tab: <code>lib/practice-chain.mjs</code> runs the same compiled bytecode as <code>contracts/out</code> in <code>@ethereumjs/evm</code> (MPL-2.0, used unmodified), with Cancun rules and chain id 4663, so signatures bind the same chain id as on Robinhood Chain. One transaction per block, practice gas costs nothing, and the gas numbers are real.</p>
+  <p>It is checked against Foundry's own node: <code>test/practice-chain.test.mjs</code> runs one fixed script on the tab chain and on anvil and requires the same gas for every transaction, the same refusals and the same balances. The second option is a local fork of Robinhood Chain on your own computer (<code>npm run fork</code>, or the Windows app).</p>
+  <p>What practice cannot show: real stock tokens (the tab chain starts empty; the fork test covers them), real fees, other people's transactions, or a slow network.</p>
+</section>
+
+<section class="doc-sec" id="cli">
+  <h2>The CLI</h2>
+  <p>The <code>twolocks</code> command reads the chain and signs only on your machine. It is not on the npm registry yet: install it from the file on <a href="/download">Download</a>.</p>
+  <pre><!--SSR:npmcmd-->
+twolocks verify                                   # test vectors, no network
+twolocks new --out my-backup.json                 # fresh backup file (keep it offline)
+twolocks status &lt;wallet&gt; --rpc http://127.0.0.1:8546
+twolocks drill &lt;wallet&gt; --backup my-backup.json  # local drill, uses no key
+twolocks restore &lt;wallet&gt; --backup my-backup.json</pre>
+  <p>Without <code>--rpc</code> it reads Robinhood Chain through public RPCs (read only). It sends a transaction only with <code>drill --onchain --send</code>, and only to a local RPC (127.0.0.1).</p>
+</section>
+
+<section class="doc-sec" id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li>No outside audit. <a href="/audit">Our own</a> found and fixed four problems.</li>
+    <li>The daily limit is per UTC day, so a stolen everyday key can spend one limit just before 00:00 UTC and one just after.</li>
+    <li>The everyday key only sends ETH and tokens. It cannot call other apps.</li>
+    <li>256 backup uses per key set. ReplaceBackup starts a new set.</li>
+    <li>A backup call carries about 2.4 KB of signature and path, so it costs more than a normal transfer. Gas table on the <a href="/proof">Proof page</a>.</li>
+    <li>The JS engine wipes nothing reliably: JavaScript cannot promise that no copy of a secret stays in memory.</li>
+    <li>The device ledger cannot tell if you copied an old ledger file onto a new device. Restore from the backup file instead.</li>
+  </ul>
+</section>
+
+<section class="doc-sec" id="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>Research notes, README with the "as is" note and MIT/CC0 licence: <a href="https://github.com/anthropics/crypto-notes">github.com/anthropics/crypto-notes</a></li>
+    <li>The note on a Bitcoin upgrade with a hash-based backup: <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/README.md">notes/000011-bitcoin-upgrade/README.md</a></li>
+    <li>Its chapter on the backup key and how to test it: <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/04-backup.md">notes/000011-bitcoin-upgrade/04-backup.md</a></li>
+  </ul>
+</section>
+
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><a class="brand" href="/" aria-label="Twolocks, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M33 50a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></svg><span>Twolocks</span></a><p>A wallet with a key for every day and a key for the day that one breaks. Research software, no outside audit.</p></div>
+    <div><h2>Try it</h2><a href="/app">Practice</a><a href="/download">Download</a><a href="/status">Status</a></div>
+    <div><h2>Check it</h2><a href="/audit">Our audit</a><a href="/proof">Recorded run</a><a href="/proof#threats">What you can lose</a><a href="/docs">Docs</a></div>
+    <div><h2>Source</h2><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade">Research note 000011</a><a href="/docs#limits">Known limits</a><!--SOCIAL--></div>
+  </div>
+  <div class="foot-small">
+    <p>Practice mode runs the wallet contract inside your browser tab, or on a local fork on your own computer, never on the live chain, and makes fresh keys. Nothing here will ever ask for a seed phrase or a private key you already have.</p>
+    <p>Inspired by a public research note. The notes are unreviewed ideas, shared as is. Nobody named there made, backed or reviewed Twolocks. Robinhood Chain is used as a public network; nobody there runs or endorses this. Token logos belong to their owners. MIT licence. Times are UTC.</p>
+  </div>
+</footer>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

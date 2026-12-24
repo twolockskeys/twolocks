@@ -1,0 +1,104 @@
+<!--title: Twolocks: one key for every day, one for the day it breaks-->
+<!--desc: A wallet with an everyday key for small payments and a hash-based backup key for the rest. Test the backup without moving money. Practise in your browser.-->
+<!--path: /-->
+<!--body: home-->
+<!--script: /js/home.js-->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="glass" id="glass" aria-hidden="true"><img src="/img/glass.webp" width="760" height="760" alt=""></div>
+  <div class="wrap hero-in">
+    <!--FRONT-->
+    <h1 id="h1">The wallet <br>with two locks</h1>
+    <p class="lede">An everyday key pays small things up to a daily limit. A hash-based backup key guards the rest, and you can test it on any day without moving money.</p>
+    <div class="row"><a class="btn" href="/app">Try it in your browser</a><a class="btn btn-line" href="/proof">See what it refused</a></div>
+    <dl class="stats"><div><dt>one-time backup keys</dt><dd>256</dd></div><div><dt>bad calls refused on record</dt><dd><!--SSR:nrefused--></dd></div><div><dt>admins who can step in</dt><dd>0</dd></div></dl>
+  </div>
+  <p class="field-cap" id="field-cap"><b></b> The 256 backup keys in 16 groups. Keys 0, 1 and 2 signed in the recorded run.</p>
+</section>
+
+<section class="wrap tokens" aria-label="Tokens">
+  <p>A separate daily limit for each token you hold</p>
+  <ul>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5.5 12.3 12 16.1l6.5-3.8z" fill="#EDEAE6"/><path d="M5.5 13.7 12 22l6.5-8.3L12 17.5z" fill="#A7A19A"/></svg>ETH</li>
+    <li><img src="/img/tokens/NVDA.webp" width="28" height="28" alt="">NVDA</li><li><img src="/img/tokens/TSLA.webp" width="28" height="28" alt="">TSLA</li><li><img src="/img/tokens/GOOGL.webp" width="28" height="28" alt="">GOOGL</li><li><img src="/img/tokens/SPY.webp" width="28" height="28" alt="">SPY</li><li><img src="/img/tokens/QQQ.webp" width="28" height="28" alt="">QQQ</li>
+  </ul>
+</section>
+
+<section class="wrap sec" aria-labelledby="h-keys">
+  <div class="sec-head"><div><h2 id="h-keys">One wallet, two sets of rights</h2><p>What each key may do, what the contract turns down, and what a drill checks.</p></div><a class="tlink" href="/proof">Every recorded call</a></div>
+  <!--SSR:tabs-->
+</section>
+
+<section class="wrap split" aria-labelledby="h-flow">
+  <div class="txt"><h2 id="h-flow">Small money moves. The rest waits.</h2>
+    <p>The wallet counts every everyday payment against a limit that resets at 00:00 UTC. Above it, only a backup signature works, and each of those works once.</p>
+    <a class="tlink" href="/docs#wallet">How the contract decides</a></div>
+  <div class="panel flow">
+    <div class="p-head"><code>daily_limit: "0.5 ETH"</code></div>
+    <div class="flow-b">
+      <svg viewBox="0 0 330 224" aria-hidden="true" focusable="false">
+        <g class="wire"><path id="w0" d="M0 112H104C190 112 200 28 330 28"/><path id="w1" d="M0 112H104C200 112 210 84 330 84"/><path id="w2" d="M0 112H104C200 112 210 140 330 140"/><path id="w3" d="M0 112H104C190 112 200 196 330 196"/></g>
+        <g class="dots"><circle r="4" class="d0"/><circle r="4" class="d1"/><circle r="4" class="d2"/><circle r="4" class="d3"/></g>
+        <circle class="hub" cx="104" cy="112" r="24"/><g transform="translate(90 98) scale(.28)" class="hubmark"><circle cx="50" cy="50" r="17"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/></g>
+      </svg>
+      <ol>
+        <li><span>0.3 ETH<small>everyday key</small></span><b class="ok">sent</b></li>
+        <li><span>0.3 ETH more<small>everyday key</small></span><b class="no">OverDailyLimit</b></li>
+        <li><span>4 ETH<small>backup key 0</small></span><b class="ok">sent</b></li>
+        <li><span>4 ETH again<small>same signature</small></span><b class="no">UsedKey</b></li>
+      </ol>
+    </div>
+    <div class="p-foot"><span>Everyday key, left today</span><b>0.2 ETH</b></div>
+  </div>
+</section>
+
+<section class="wrap split rev" aria-labelledby="h-race">
+  <div class="txt"><h2 id="h-race">A thief gets in first. The limit still holds.</h2>
+    <p>Break glass is one backup signature: it retires the stolen key and moves everything to a new address in one transaction. In the recorded run the thief's transfers landed first, and still stopped at that day's limit.</p>
+    <a class="tlink" href="/proof#threats">Which key goes missing, and what you lose</a></div>
+  <div class="panel"><!--SSR:cells--></div>
+</section>
+
+<section class="wrap split" id="drill" aria-labelledby="h-drill">
+  <div class="txt"><h2 id="h-drill">Test the backup before you need it</h2>
+    <p>A local drill rebuilds all 256 keys from your backup file and compares them with what the wallet trusts. It uses no key. The on-chain drill signs once and records the date.</p>
+    <p class="quiet">No drill can show that nobody else has a copy of the file. Keep it offline.</p>
+    <a class="tlink" href="/docs#drill">What each check finds</a></div>
+  <div class="panel drill">
+    <div class="p-head"><span>Backup drill</span><small>Demo, nothing is signed</small></div>
+    <dl class="nums"><div><dt>Keys left</dt><dd id="kr-left">256</dd></div><div><dt>Keys used</dt><dd id="kr-used">0</dd></div><div><dt>Money moved</dt><dd>0 ETH</dd></div></dl>
+    <div class="keys" id="segs" role="img" aria-label="256 cells, one for each one-time backup key"></div>
+    <div class="row"><button type="button" class="btn btn-s" id="d-local">Local drill</button><button type="button" class="btn btn-s btn-line" id="d-chain">On-chain drill</button></div>
+    <p class="read" id="d-read" aria-live="polite">Press a drill. Watch how many keys it costs.</p>
+  </div>
+</section>
+
+<section class="wrap split rev" aria-labelledby="h-rules">
+  <div class="txt"><h2 id="h-rules">Your limits, your rules</h2>
+    <p>Tightening is instant. Loosening needs the backup. There is no company in between, so if both keys are lost the money stays locked for good.</p>
+    <p class="quiet">Only the backup rests on hash functions alone. The everyday key, the account that pays gas and the chain itself do not, so do not call this quantum-proof.</p>
+    <ul class="ticks"><li>No owner or admin</li><li>No upgrade switch</li><li>No fee</li><li>MIT licence</li><li>Limits per token, per UTC day</li><li>Holds any ERC-20</li></ul>
+    <a class="tlink" href="/docs#limits">Known limits</a></div>
+  <div class="panel rules">
+    <div class="p-head"><span>Wallet rules</span><small>Demo</small></div>
+    <div class="rule"><span id="lim-l">ETH per day</span><div class="seg" role="radiogroup" aria-labelledby="lim-l"><label><input type="radio" name="lim" value="0.1">0.1</label><label><input type="radio" name="lim" value="0.5" checked>0.5</label><label><input type="radio" name="lim" value="1">1.0</label></div></div>
+    <p class="rule-say" id="lim-say" aria-live="polite">Today's rule: the everyday key may send up to 0.5 ETH.</p>
+    <div class="rule"><span>Replace either key</span><b>Backup key</b></div>
+    <div class="rule"><span>Move everything out</span><b>Backup key</b></div>
+    <div class="rule"><span>Admin override</span><b class="none">Does not exist</b></div>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="h-ways">
+  <div class="sec-head"><div><h2 id="h-ways">Three ways to check it yourself</h2><p>None of them needs a real key or real money.</p></div></div>
+  <div class="ways">
+    <a class="way" href="/app"><div class="art a1" aria-hidden="true"><ol><li>Keys</li><li>Wallet</li><li>Small payment</li><li>Big payment</li><li class="on">Drill</li><li>New everyday key</li><li>Break glass</li></ol></div><div class="cap"><b>Practice</b><span>Seven steps on the real contract</span></div></a>
+    <a class="way" href="/proof"><div class="art a2" aria-hidden="true"><!--SSR:errs--></div><div class="cap"><b>Proof</b><span>Replay the refusals in a tab and compare</span></div></a>
+    <a class="way" href="/download"><div class="art a3" aria-hidden="true"><!--SSR:dlart--></div><div class="cap"><b>Download</b><span>Windows app, command line, source code</span></div></a>
+  </div>
+</section>
+
+<section class="wrap"><div class="cta">
+  <div><h2>Try the backup before the day you need it</h2><p>Fresh keys, practice money, nothing sent.</p><div class="row"><a class="btn" href="/app">Start practice</a><a class="btn btn-line" href="/docs">Read the docs</a></div></div>
+  <svg viewBox="0 0 700 260" aria-hidden="true" focusable="false"><g class="rings"><ellipse cx="450" cy="130" rx="90" ry="34"/><ellipse cx="450" cy="130" rx="180" ry="68"/><ellipse cx="450" cy="130" rx="280" ry="106"/><ellipse cx="450" cy="130" rx="390" ry="148"/></g><g transform="translate(418 98) scale(.64)" class="ctamark"><circle cx="50" cy="50" r="17"/><path d="M89.47 64.36A42 42 0 1 1 64.36 10.53L60.26 21.81A30 30 0 1 0 78.19 60.26Z"/><g transform="translate(5 -5)"><path d="M73.49 15.18A42 42 0 0 1 83.10 24.14L73.64 31.53A30 30 0 0 0 66.78 25.13Z"/><path d="M88.37 32.92A42 42 0 0 1 91.77 45.61L79.84 46.86A30 30 0 0 0 77.41 37.80Z"/></g></g></svg>
+</div></section>

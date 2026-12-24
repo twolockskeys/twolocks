@@ -1,0 +1,31 @@
+<!--title: Status: Twolocks-->
+<!--desc: Server, Robinhood Chain and local fork status. Read any Twolocks wallet.-->
+<!--path: /status-->
+<!--body: inner-->
+<!--script: /js/status.js-->
+<header class="folio">
+  <div class="folio-txt">
+    <h1>Is everything up?</h1>
+    <p class="lede">Read live from this server, the public Robinhood Chain RPC and, if one runs, the local fork. Times are UTC.</p>
+  </div>
+</header>
+<section class="body-sec" aria-label="Status">
+  <div class="st-grid" id="st">
+    <div><b>Server</b><span>Checking…</span></div>
+    <div><b>Robinhood Chain</b><span>Checking…</span></div>
+    <div><b>Practice</b><span>Checking…</span></div>
+    <div><b>Last scripted run</b><span>Checking…</span></div>
+  </div>
+</section>
+<section class="body-sec" aria-labelledby="h-read">
+  <div class="read">
+    <h2 id="h-read">Read a wallet.</h2>
+    <p class="lede">Paste a Twolocks wallet address. This only reads; it signs nothing.</p>
+    <form id="wf" class="form-row">
+      <div class="inp"><label for="wa">Wallet address</label><input id="wa" class="mono-in" placeholder="0x…" autocomplete="off" spellcheck="false"></div>
+      <div class="inp"><label for="wn">Network</label><select id="wn"><option value="live">Robinhood Chain (read only)</option><option value="fork">local fork</option></select></div>
+      <button class="btn">Read</button>
+    </form>
+    <div class="out" id="wout" aria-live="polite"></div>
+  </div>
+</section>

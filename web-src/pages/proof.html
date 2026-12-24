@@ -1,0 +1,47 @@
+<!--title: Proof: Twolocks-->
+<!--desc: Every call Twolocks refused, the thief race, the gas table and the threat table. Replay it in your browser tab, or on a local fork of Robinhood Chain.-->
+<!--path: /proof-->
+<!--body: inner-->
+<!--script: /js/proof.js-->
+<header class="folio">
+  <div class="folio-txt">
+    <h1>The record of refusals.</h1>
+    <p class="lede">Five kinds of call the wallet must refuse, the passes around them, and a thief racing a rescue. Run it again here, in this tab, and compare the answers with the recorded run.</p>
+  </div>
+</header>
+
+<section class="body-sec" aria-labelledby="h-here">
+  <div class="read">
+    <h2 id="h-here">Run it here.</h2>
+    <p>The button below builds fresh keys in your browser and runs the whole script against the real wallet contract, on a practice chain inside this tab. Nothing is sent anywhere. It takes about ten seconds, most of it building the 256 one-time keys.</p>
+    <div class="row"><button type="button" class="btn" id="replay">Run the script in this tab</button><span class="statebox" id="replay-state" role="status"></span></div>
+  </div>
+  <div class="full" id="replay-out" aria-live="polite"></div>
+</section>
+
+<section class="body-sec" aria-labelledby="h-run">
+  <div class="read"><h2 id="h-run">The recorded run.</h2>
+  <p>From <code>npm run refusals</code> on a local fork of Robinhood Chain with fresh keys. None of it happened on the live chain.</p></div>
+  <div class="full"><!--SSR:proof--></div>
+</section>
+
+<section class="body-sec" aria-labelledby="h-tests">
+  <div class="read">
+    <h2 id="h-tests">The same refusals in the test suite.</h2>
+    <p>Each refusal is also a Foundry test in <code>contracts/test/TwoLocks.t.sol</code>, named <code>test_refusal_…</code>. Around them: a fuzz test that changes one bit of the signed message, an invariant test that the everyday key never moves more than the limit in a UTC day, a cross test where the engine's real 256-key set verifies on chain, and a fork test with real stock-token contracts on Robinhood Chain.</p>
+    <p>The practice chain in this tab is checked against Foundry's own node: the same script gives the same gas for every transaction, the same refusals and the same balances (<code>test/practice-chain.test.mjs</code>).</p>
+    <h3 id="h-gas">Gas, measured by forge</h3>
+    <!--SSR:gas-->
+  </div>
+</section>
+
+<section class="body-sec" id="threats" aria-labelledby="h-thr">
+  <div class="read"><h2 id="h-thr">Which key, what you lose, what you do.</h2>
+  <p class="lede">Including the cases where you lose. There is no admin and no reset, so nobody can step in for you.</p></div>
+  <div class="full"><!--SSR:threats--></div>
+</section>
+
+<section class="body-sec" aria-labelledby="h-hash">
+  <div class="read"><h2 id="h-hash">What rests on hash functions.</h2></div>
+  <div class="full hash-split"><!--SSR:hash--></div>
+</section>

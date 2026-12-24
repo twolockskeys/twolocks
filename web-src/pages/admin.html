@@ -1,0 +1,21 @@
+<!--title: Admin: Twolocks-->
+<!--desc: Admin.-->
+<!--body: inner-->
+<!--script: /js/admin.js-->
+<header class="folio">
+  <div class="folio-txt"><h1>Admin</h1><p class="lede">Saves the contract address and links without a rebuild. Every page shows them at once. An empty field shows nothing (no dead links). The ticker and a buy link appear only when <code>brand.json</code> has <code>launched: true</code>.</p></div>
+</header>
+<section class="body-sec" aria-label="Links">
+  <div class="read">
+    <form id="af" class="form">
+      <div class="inp"><label for="ca">Contract address</label><input id="ca" class="mono-in" autocomplete="off" spellcheck="false" placeholder="0x…"></div>
+      <div class="inp"><label for="x">X handle</label><input id="x" autocomplete="off" placeholder="@name"></div>
+      <div class="inp"><label for="github">GitHub repo link</label><input id="github" autocomplete="off" placeholder="https://github.com/name/repo"></div>
+      <div class="inp"><label for="npm">npm package link</label><input id="npm" autocomplete="off" placeholder="https://www.npmjs.com/package/twolocks"><small>Set this only after the package is published. Then the site shows <code>npm install -g twolocks</code>.</small></div>
+      <div class="inp"><label for="chart">Chart link</label><input id="chart" autocomplete="off" placeholder="https://…"></div>
+      <div class="inp"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <p><button class="btn">Save</button></p>
+    </form>
+    <p id="aout" role="status"></p>
+  </div>
+</section>
